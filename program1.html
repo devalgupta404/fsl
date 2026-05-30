@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input type="text" id="user-input">
+<button onclick="sendMessage()">Send</button>
+
+<script>
+const predefinedQA = {
+  "How are you?":"I'm good, thank you!",
+  "What is your name?":"My name is ChatBot.",
+  "What can you do?":"I can answer predefined questions.",
+  "Goodbye":"Goodbye! Have a nice day!"
+};
+
+function sendMessage() {
+  const msg = document.getElementById("user-input").value;
+
+  if(predefinedQA[msg])
+    alert(predefinedQA[msg]);
+  else
+    alert("I'm sorry, I don't understand.");
+}
+</script>
+
+</body>
+</html>
+
+<!--
+========== HOW TO RUN (Program 1 - Chatbot) ==========
+No installation needed. Just open this file in a browser:
+
+  xdg-open program1.html      (Linux)
+  start program1.html         (Windows)
+  open program1.html          (Mac)
+
+Or double-click the file.
+Try typing:  How are you?   then click Send.
+======================================================
+-->

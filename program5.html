@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<label>Password:</label>
+<input type="password" id="password">
+
+<div class="strength-meter"></div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+$(document).ready(function () {
+
+  $('#password').on('input', function () {
+
+    var password = $(this).val();
+    var strength = 0;
+
+    if(password.length > 8) strength++;
+    if(password.match(/[A-Z]/)) strength++;
+    if(password.match(/[a-z]/)) strength++;
+    if(password.match(/\d/)) strength++;
+    if(password.match(/[!@#$%^&*]/)) strength++;
+
+    $('.strength-meter').text(
+      "Strength : " + strength
+    );
+
+  });
+
+});
+
+</script>
+
+</body>
+</html>
+
+<!--
+========== HOW TO RUN (Program 5 - Password Strength / jQuery) ==========
+No installation needed (needs internet for jQuery CDN).
+Open this file in a browser:
+
+  xdg-open program5.html      (Linux)
+  start program5.html         (Windows)
+  open program5.html          (Mac)
+
+Try typing:  Abcdefgh1!   -> Strength : 5
+========================================================================
+-->
